@@ -212,8 +212,8 @@
                   type="url" 
                   id="apk-url-input" 
                   required
-                  value="https://github.com/suchartstudio/maneepan/raw/refs/heads/main/app-debug.apk"
-                  placeholder="https://github.com/.../app-debug.apk"
+                  value="https://github.com/suchartstudio/apk/raw/refs/heads/main/app-debug.apk"
+                  placeholder="https://github.com/suchartstudio/apk/raw/refs/heads/main/app-debug.apk"
                   class="w-full pl-4 pr-11 py-3.5 rounded-xl bg-slate-950/90 border border-slate-700 focus:border-cyan-400 focus:ring-4 focus:ring-cyan-500/15 outline-none text-sm sm:text-base text-cyan-100 font-mono transition"
                 />
                 <i data-lucide="file-code-2" class="w-5 h-5 text-cyan-400 absolute right-3.5 top-4"></i>
@@ -695,8 +695,10 @@
     // =========================================================================
     // 4. URL NORMALIZER (Supports GitHub Raw, Direct URLs, and Google Drive)
     // =========================================================================
+    const DEFAULT_APK_URL = 'https://github.com/suchartstudio/apk/raw/refs/heads/main/app-debug.apk';
+
     function resolveApkDownloadInfo(rawUrl) {
-      const trimmed = rawUrl.trim();
+      const trimmed = (rawUrl || '').trim() || DEFAULT_APK_URL;
       if (!trimmed) return null;
 
       const driveMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
@@ -1328,7 +1330,7 @@
         : 'โหลดซ้ำได้ไม่จำกัดเฉพาะเครื่องนี้';
 
       const dlBtn = document.getElementById('trigger-download-btn');
-      dlBtn.href = record.apkUrl;
+      dlBtn.href = record.apkUrl || DEFAULT_APK_URL;
       dlBtn.setAttribute('download', record.fileName || 'app-debug.apk');
       lucide.createIcons();
     }
